@@ -139,10 +139,34 @@
   }{\endoldtheindex}
 }
 
-% Pas de page blanche avant les pages liminaires ni avant l'introduction
-% (FESP : pages blanches à éviter). book.cls y met un \cleardoublepage.
-\renewcommand\frontmatter{\clearpage\@mainmatterfalse\pagenumbering{roman}}
-\renewcommand\mainmatter{\clearpage\@mainmattertrue\pagenumbering{arabic}}
+% Pages blanches et impression recto verso
+%
+% Par défaut, aucune page blanche (FESP : pages blanches à éviter, pour la lecture
+% à l'écran). C'est la version à déposer.
+%
+% Avec « rectoverso: true » dans index.Rmd, chaque grande partie (résumé, table des
+% matières, introduction, chapitres, conclusion, bibliographie) commence sur une page
+% de droite, au prix de pages blanches sans numéro : pour une copie imprimée recto verso.
+%
+% La page de droite se décide sur le nombre de pages réellement sorties, pas sur le
+% numéro de page : les deux pages de titre décalent la numérotation d'une unité, et le
+% \cleardoublepage de book.cls plaçait l'introduction sur une page de gauche.
+\newif\ifUL@rectoverso
+\newcommand{\rectoverso}{\UL@rectoversotrue}
+\RequirePackage{atbegshi}
+\newcount\UL@pagessorties
+\AtBeginShipout{\global\advance\UL@pagessorties\@ne}
+\newcommand{\UL@pagededroite}{%
+  \clearpage
+  \ifUL@rectoverso
+    \ifodd\UL@pagessorties
+      \hbox{}\thispagestyle{empty}\newpage
+    \fi
+  \fi}
+\renewcommand\frontmatter{\UL@pagededroite\@mainmatterfalse\pagenumbering{roman}}
+\renewcommand\mainmatter{\UL@pagededroite\@mainmattertrue\pagenumbering{arabic}}
+\let\UL@chapitre\chapter
+\renewcommand\chapter{\UL@pagededroite\UL@chapitre}
 
 % Stolen from book.cls and modified
 \let\RToldchapter\chapter

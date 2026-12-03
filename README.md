@@ -91,6 +91,8 @@ Source : [Règles de présentation](https://www.fesp.ulaval.ca/memoires-et-these
 
 **Un RProject est-il nécessaire ?** Non.
 
+**Imprimer recto verso ?** La version à déposer n'a aucune page blanche (la FESP demande de les éviter). Pour une copie papier où chaque grande partie commence sur une page de droite, mettez `rectoverso: true` dans `index/index.Rmd`, puis remettez `false` pour le dépôt.
+
 ## Ressources
 
 **Apprendre R Markdown :** [Introduction à R Markdown](https://rmarkdown.rstudio.com/) · [R Markdown: The Definitive Guide](https://bookdown.org/yihui/rmarkdown/) · [Manuel Bookdown](https://bookdown.org/yihui/bookdown/) (moteur de ce gabarit).

@@ -64,6 +64,11 @@ csl: csl/apa.csl  # Style de citation APA (changez si nécessaire)
 lof: true  # Liste des figures (true pour inclure, false pour exclure)
 lot: true  # Liste des tableaux (true pour inclure, false pour exclure)
 
+# === IMPRESSION RECTO VERSO (optionnel) ===
+# false : aucune page blanche. C'est la version à déposer (FESP : pages blanches à éviter).
+# true  : chaque grande partie commence sur une page de droite, pour une copie imprimée recto verso.
+rectoverso: false
+
 # === PACKAGES LATEX (généralement ne pas modifier) ===
 header-includes:
 - \usepackage{setspace}
