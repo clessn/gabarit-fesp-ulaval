@@ -5,7 +5,13 @@
 <!-- Consultez index/examples/avant-propos/ pour des templates détaillés -->
 <!-- Référence: https://www.fesp.ulaval.ca/memoires-et-theses/utilisation-responsable-de-lintelligence-artificielle-generative -->
 
-Avec l'accord de [ma directrice/mon directeur] de recherche, des outils d'intelligence artificielle générative [ont été utilisés/n'ont pas été utilisés] dans la préparation et la rédaction de ce [mémoire/cette thèse/cet essai].
+Avec l'accord de [ma directrice/mon directeur de recherche], des outils d'intelligence artificielle générative [ont été utilisés/n'ont pas été utilisés] dans le cadre de la recherche qui a mené à la production et à la rédaction de [ce mémoire/cette thèse] et les contenus qu'ils ont générés ont été systématiquement contre-vérifiés.
+
+Ils ont servi à [description de la tâche pour les étapes ou activités de recherche concernées et indication des mesures mises en œuvre pour assurer une conduite responsable de cette utilisation].
+
+Les contributions générées par l'IA sont explicitement mentionnées dans [la section « Méthodologie »/les notes de bas de page/une annexe/la section « Remerciements »/la bibliographie].
+
+[Précisez les considérations éthiques qui ont guidé votre utilisation de l'IA générative et les mesures prises pour respecter les lignes directrices : acquisition de vos compétences en recherche, validité des données, droit d'auteur, confidentialité, protection des données de recherche.]
 
 Pour de l'information sur l'utilisation responsable de l'IA générative dans les mémoires et les thèses, consultez la page de la FESP : <https://www.fesp.ulaval.ca/memoires-et-theses/utilisation-responsable-de-lintelligence-artificielle-generative>
 

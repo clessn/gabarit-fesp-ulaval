@@ -2,7 +2,7 @@
 
 Gabarit R Markdown pour rédiger un mémoire, une thèse ou un essai conforme aux normes de la [Faculté des études supérieures et postdoctorales (FESP)](https://www.fesp.ulaval.ca/memoires-et-theses) de l'Université Laval. Le knit de `index/index.Rmd` produit à la fois le PDF et le fichier LaTeX (`.tex`), qu'on peut joindre au dépôt.
 
-Ce gabarit n'est pas approuvé officiellement par l'Université Laval; les gabarits officiels sont sur le [site de la FESP](https://www.fesp.ulaval.ca/memoires-et-theses/outils-de-synthese-et-langue-de-redaction). Il est maintenu pour la science politique, mais sert à d'autres disciplines. Dernière mise à jour : novembre 2025 (règles FESP du 17 septembre 2025).
+Ce gabarit n'est pas approuvé officiellement par l'Université Laval; les gabarits officiels sont sur le [site de la FESP](https://www.fesp.ulaval.ca/memoires-et-theses/outils-synthese-et-langue-de-redaction). Il est maintenu pour la science politique, mais sert à d'autres disciplines. Dernière mise à jour : décembre 2026 (règles de la FESP lues le 3 décembre 2026, tableau synthèse du 15 juillet 2026).
 
 ## Nouvelle exigence FESP (dès le 12 janvier 2026)
 
@@ -45,7 +45,7 @@ remotes::install_github("ismayc/thesisdown")
    cp index/examples/avant-propos/00-avant-propos-IA-et-articles.Rmd index/00-avant-propos.Rmd
    ```
 
-4. **Renseignez vos métadonnées** dans le bloc YAML en haut de `index/index.Rmd` (auteur, date, direction, département, grade, type, titre, résumés).
+4. **Renseignez vos métadonnées** dans le bloc YAML en haut de `index/index.Rmd` (auteur, date, direction, département, grade et nom du grade, type, titre, résumés).
 5. **Compilez** : ouvrez `index/index.Rmd` dans RStudio et cliquez **Knit**. Le PDF et le `.tex` apparaissent dans `index/_book/`.
 
 ## Structure
@@ -56,7 +56,8 @@ index/
 ├── _bookdown.yml      Type de document et liste des fichiers à inclure
 ├── 00-*.Rmd           Résumé, abstract, avant-propos, remerciements
 ├── 01-*.Rmd, 02-*.Rmd Chapitres ou articles
-├── 99-references.Rmd  Bibliographie
+├── 99-references.Rmd  Bibliographie générale
+├── refs_par_article.R Références propres à chaque article (format par articles)
 ├── bib/               Références BibTeX (fichier pointé dans index.Rmd)
 ├── csl/               Style de citation (APA par défaut)
 ├── figure/            Vos images
@@ -72,6 +73,16 @@ On rédige dans les `.Rmd` et on gère les références dans `bib/`. On ne touch
 
 Dans le texte : `[@cle2008]`, avec page `[@cle2008, 13]`, multiples `[@a2006; @b2010]`. Les entrées vont dans le fichier `.bib` du dossier `bib/` (ou via un export automatique [Zotero](https://www.zotero.org/) + [Better BibTeX](https://retorque.re/zotero-better-bibtex/)).
 
+## Format par articles : ce que la FESP demande
+
+- **Chaque article est un chapitre** qui contient son titre original, un **résumé en français** (150 mots au plus si l'article est rédigé dans une autre langue) et **ses références**.
+- **La bibliographie générale**, à la fin, contient toutes les références du manuscrit.
+- Le gabarit fait les deux : laissez la ligne `<div id="refs"></div>` sous le titre « References » de chaque article. Au rendu PDF, elle reçoit les références citées dans cet article, et la liste complète s'imprime sous « Bibliographie ».
+- **L'avant-propos** a deux parties obligatoires : la déclaration sur l'IA générative, puis les renseignements sur chaque article (état de publication, statut d'auteur, rôle exact, coauteurs).
+- **Les remerciements sont optionnels** : pour retirer la section, mettez en commentaire les deux lignes `remerciements:` de `index/index.Rmd`.
+
+Source : [Règles de présentation](https://www.fesp.ulaval.ca/memoires-et-theses/regles-de-presentation) et [Contenu des sections](https://www.fesp.ulaval.ca/memoires-et-theses/contenu-des-sections) de la FESP.
+
 ## FAQ
 
 **`.cls`, `.csl`, `.sty` — quelle différence ?** `.cls` définit la structure du document (ne pas modifier), `.csl` le style des citations (modifiable; autres styles sur [Zotero](https://www.zotero.org/styles)), `.sty` ajoute des fonctionnalités LaTeX (ne pas modifier).
@@ -84,7 +95,7 @@ Dans le texte : `[@cle2008]`, avec page `[@cle2008, 13]`, multiples `[@a2006; @b
 
 **Apprendre R Markdown :** [Introduction à R Markdown](https://rmarkdown.rstudio.com/) · [R Markdown: The Definitive Guide](https://bookdown.org/yihui/rmarkdown/) · [Manuel Bookdown](https://bookdown.org/yihui/bookdown/) (moteur de ce gabarit).
 
-**FESP (officiel) :** [Mémoires et thèses](https://www.fesp.ulaval.ca/memoires-et-theses) · [Règles de présentation matérielle (PDF)](https://www.fesp.ulaval.ca/system/files/public/memoires-theses/synthese_regles_de_presentation_materielle_memoire_these.pdf) · [Déclaration sur l'IA générative](https://www.fesp.ulaval.ca/memoires-et-theses/utilisation-responsable-de-lintelligence-artificielle-generative) · [Gabarits officiels](https://www.fesp.ulaval.ca/memoires-et-theses/outils-de-synthese-et-langue-de-redaction).
+**FESP (officiel) :** [Mémoires et thèses](https://www.fesp.ulaval.ca/memoires-et-theses) · [Règles de présentation matérielle (PDF)](https://www.fesp.ulaval.ca/system/files/public/memoires-theses/synthese_regles_de_presentation_materielle_memoire_these.pdf) · [Déclaration sur l'IA générative](https://www.fesp.ulaval.ca/memoires-et-theses/utilisation-responsable-de-lintelligence-artificielle-generative) · [Gabarits officiels](https://www.fesp.ulaval.ca/memoires-et-theses/outils-synthese-et-langue-de-redaction).
 
 ## Avant le dépôt
 

@@ -1,6 +1,6 @@
 % Template pour mémoires et thèses - Université Laval
 % Adapté pour la conformité aux normes de la FESP (Faculté des études
-% supérieures et postdoctorales), mise à jour novembre 2025.
+% supérieures et postdoctorales), mise à jour décembre 2026.
 %
 % Basé sur le Reed College LaTeX thesis template par Sam Noble (SN),
 % Ben Salzberg (BTS), et Jess Youngberg (JY).
@@ -13,7 +13,7 @@
 % - Élimination des pages blanches
 %
 % Original Reed College template: http://web.reed.edu/cis/help/latex.html
-% Documentation FESP: https://www.fesp.ulaval.ca/memoires-et-theses/normes-de-presentation
+% Documentation FESP: https://www.fesp.ulaval.ca/memoires-et-theses/regles-de-presentation
 %
 % Toute ligne commençant par % est un commentaire et n'apparaît pas dans le document.
 % Très utile pour le dépannage et les notes personnelles.
@@ -68,15 +68,19 @@
   \let\oldpar\par
   \def\par{\hangindent=\cslhangindent\oldpar}
   \fi
-  % set entry spacing
-  \setlength{\parskip}{#2\cslentryspacingunit}
+  % Interligne simple (FESP : bibliographie à 1,0) et 8 points entre les entrées
+  \setstretch{1}
+  \setlength{\parskip}{8pt}
+  % Une longue adresse Web passe à la ligne au lieu de sortir de la marge
+  \sloppy
   % Redéfinir \bibitem pour qu'il fonctionne hors d'un environnement liste
   \renewcommand{\bibitem}[2][]{\par}
  }%
- {}
+ {\par}
 % Version sans arguments (pour pandoc-citeproc)
+% Sert aussi aux références de chaque article (refs_par_article.R)
 \newenvironment{cslreferences}
- {\setlength{\parindent}{0pt}%
+ {\setstretch{1}\setlength{\parindent}{0pt}\setlength{\parskip}{8pt}\sloppy%
   \everypar{\setlength{\hangindent}{\cslhangindent}}\ignorespaces%
   \renewcommand{\bibitem}[2][]{\par}}
  {\par}
@@ -114,6 +118,7 @@ Sous-titre (optionnel)}
 \direction{directeur}
 \codirection{}
 \grade{M.A.}
+\nomgrade{Maître ès Arts}
 \diplome{Maîtrise}
 \type{Mémoire}
 %If you have two advisors for some reason, you can use the following
@@ -128,14 +133,11 @@ Sous-titre (optionnel)}
 %% maxwidth is the original width if it's less than linewidth
 %% otherwise use linewidth (to make sure the graphics do not exceed the margin)
 \makeatletter
-\def\maxwidth{ %
-  \ifdim\Gin@nat@width>\linewidth
-    \linewidth
-  \else
-    \Gin@nat@width
-  \fi
-}
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
 \makeatother
+% Une figure plus large que le texte est ramenée à la largeur du texte (FESP : les figures respectent les marges)
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
 
 \renewcommand{\contentsname}{Table des matières}
 % End of CII addition
@@ -219,7 +221,13 @@ Rédigez ici votre abstract (en anglais).
     \section*{Déclaration sur l'utilisation de l'intelligence artificielle générative}\label{duxe9claration-sur-lutilisation-de-lintelligence-artificielle-guxe9nuxe9rative}}
     \addcontentsline{toc}{section}{Déclaration sur l'utilisation de l'intelligence artificielle générative}
 
-    Avec l'accord de {[}ma directrice/mon directeur{]} de recherche, des outils d'intelligence artificielle générative {[}ont été utilisés/n'ont pas été utilisés{]} dans la préparation et la rédaction de ce {[}mémoire/cette thèse/cet essai{]}.
+    Avec l'accord de {[}ma directrice/mon directeur de recherche{]}, des outils d'intelligence artificielle générative {[}ont été utilisés/n'ont pas été utilisés{]} dans le cadre de la recherche qui a mené à la production et à la rédaction de {[}ce mémoire/cette thèse{]} et les contenus qu'ils ont générés ont été systématiquement contre-vérifiés.
+
+    Ils ont servi à {[}description de la tâche pour les étapes ou activités de recherche concernées et indication des mesures mises en œuvre pour assurer une conduite responsable de cette utilisation{]}.
+
+    Les contributions générées par l'IA sont explicitement mentionnées dans {[}la section « Méthodologie »/les notes de bas de page/une annexe/la section « Remerciements »/la bibliographie{]}.
+
+    {[}Précisez les considérations éthiques qui ont guidé votre utilisation de l'IA générative et les mesures prises pour respecter les lignes directrices : acquisition de vos compétences en recherche, validité des données, droit d'auteur, confidentialité, protection des données de recherche.{]}
 
     Pour de l'information sur l'utilisation responsable de l'IA générative dans les mémoires et les thèses, consultez la page de la FESP : \url{https://www.fesp.ulaval.ca/memoires-et-theses/utilisation-responsable-de-lintelligence-artificielle-generative}
   \end{avantpropos}
@@ -250,7 +258,7 @@ Rédigez ici votre abstract (en anglais).
 \section{Résumé}\label{ruxe9sumuxe9}}
 
 \begin{quote}
-Rédigez ici votre résumé (en français)
+Rédigez ici votre résumé (en français). La FESP le demande pour chaque article : 150 mots au plus si l'article est rédigé dans une autre langue que le français.
 \end{quote}
 
 \begin{quote}
@@ -267,6 +275,21 @@ Vous pouvez citer vos références directement dans le texte (Lewis-Beck, Norpot
 
 \hypertarget{references}{%
 \section{References}\label{references}}
+
+\begin{cslreferences}
+Alford, J. R., Funk, C. L., \& Hibbing, J. R. (2005). Are political orientations genetically transmitted? \emph{American Political Science Review}, \emph{99}(2), 153--167.
+
+Converse, P. E. (2006). The nature of belief systems in mass publics (1964). \emph{Critical Review}, \emph{18}(1-3), 1--74.
+
+Iyengar, S., \& Kinder, D. R. (2010). \emph{News that matters: Television and american opinion}. University of Chicago Press.
+
+Lewis-Beck, M. S., Norpoth, H., Jacoby, W. G., \& Weisberg, H. F. (2008). \emph{The american voter revisited}. University of Michigan Press.
+
+Page, B. I., \& Shapiro, R. Y. (2010). \emph{The rational public: Fifty years of trends in americans' policy preferences}. University of Chicago Press.
+
+\end{cslreferences}
+
+\newpage
 
 \hypertarget{appendix}{%
 \section{Appendix}\label{appendix}}
@@ -285,7 +308,7 @@ Rédigez ici votre abstract (en anglais).
 \section{Résumé}\label{ruxe9sumuxe9-1}}
 
 \begin{quote}
-Rédigez ici votre résumé (en français)
+Rédigez ici votre résumé (en français). La FESP le demande pour chaque article : 150 mots au plus si l'article est rédigé dans une autre langue que le français.
 \end{quote}
 
 \begin{quote}
@@ -300,6 +323,12 @@ Rédigez ici votre étude.
 
 \hypertarget{references-1}{%
 \section{References}\label{references-1}}
+
+\begin{cslreferences}
+
+\end{cslreferences}
+
+\newpage
 
 \hypertarget{appendix-1}{%
 \section{Appendix}\label{appendix-1}}
@@ -316,7 +345,7 @@ Rédigez ici votre conclusion.
 \chapter*{Bibliographie}\label{bibliographie}}
 \addcontentsline{toc}{chapter}{Bibliographie}
 
-\markboth{References}{References}
+\markboth{Bibliographie}{Bibliographie}
 
 \hypertarget{refs}{}
 \begin{cslreferences}

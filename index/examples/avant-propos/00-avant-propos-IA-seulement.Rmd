@@ -3,9 +3,15 @@
 ## Déclaration sur l'utilisation de l'intelligence artificielle générative {-}
 
 <!-- OBLIGATOIRE à partir du 12 janvier 2026 pour tous les mémoires et thèses -->
-<!-- Adaptez le texte selon votre situation -->
+<!-- Libellé de la FESP (page « Contenu des sections », lue le 3 décembre 2026). Adaptez le texte selon votre situation. -->
 
-Avec l'accord de [ma directrice/mon directeur] de recherche, des outils d'intelligence artificielle générative [ont été utilisés/n'ont pas été utilisés] dans la préparation et la rédaction de ce mémoire [ou cette thèse].
+Avec l'accord de [ma directrice/mon directeur de recherche], des outils d'intelligence artificielle générative [ont été utilisés/n'ont pas été utilisés] dans le cadre de la recherche qui a mené à la production et à la rédaction de [ce mémoire/cette thèse] et les contenus qu'ils ont générés ont été systématiquement contre-vérifiés.
+
+Ils ont servi à [description de la tâche pour les étapes ou activités de recherche concernées et indication des mesures mises en œuvre pour assurer une conduite responsable de cette utilisation].
+
+Les contributions générées par l'IA sont explicitement mentionnées dans [la section « Méthodologie »/les notes de bas de page/une annexe/la section « Remerciements »/la bibliographie].
+
+[Précisez les considérations éthiques qui ont guidé votre utilisation de l'IA générative et les mesures prises pour respecter les lignes directrices : acquisition de vos compétences en recherche, validité des données, droit d'auteur, confidentialité, protection des données de recherche.]
 
 <!-- SI VOUS AVEZ UTILISÉ L'IA, COMPLÉTEZ LES SECTIONS SUIVANTES: -->
 

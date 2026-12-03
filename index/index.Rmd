@@ -5,8 +5,8 @@
 # Ce fichier configure les métadonnées de votre document.
 # Consultez le README.md pour des instructions détaillées.
 #
-# Dernière mise à jour: Novembre 2025
-# Basé sur les règles FESP du 17 septembre 2025
+# Dernière mise à jour: Décembre 2026
+# Basé sur les règles de la FESP lues le 3 décembre 2026 (tableau synthèse du 15 juillet 2026)
 # ============================================================================
 
 # === INFORMATIONS DE BASE ===
@@ -22,7 +22,8 @@ direction: 'directeur'  # Options: 'directeur' ou 'directrice'
 #codirection: 'codirecteur'  # Options: 'codirecteur' ou 'codirectrice'
 
 departement: 'science politique'  # Nom complet du département, sans majuscule
-grade: 'M.A.'  # Options: M.A., M.Sc., Ph.D., etc.
+grade: 'M.A.'  # Options: M.A., M.Sc., Ph. D., etc.
+nomgrade: 'Maître ès Arts'  # Nom du grade sur la page de titre : 'Maître ès Arts', 'Maître ès Sciences', 'Philosophiæ doctor', etc.
 
 # === TYPE DE DOCUMENT ===
 # Choisissez selon votre situation (décommentez la combinaison appropriée):
@@ -99,6 +100,8 @@ abstract: |
 # Résumé en anglais recommandé pour visibilité internationale
 
 # === REMERCIEMENTS (optionnel) ===
+# Pour retirer la section, mettez en commentaire (#) les deux lignes qui suivent.
+# Ne laissez pas 00--remerciements.Rmd vide : avec un ancien pandoc, le rendu échoue.
 remerciements: |
   `r if(knitr:::is_latex_output()) paste(readLines("00--remerciements.Rmd"), collapse = '\n  ')`
 ---
@@ -110,6 +113,10 @@ if(!require(devtools))
 if(!require(thesisdown))
   devtools::install_github("ismayc/thesisdown")
 library(thesisdown)
+# Format par articles : chaque article reçoit la liste de ses références et la
+# bibliographie générale de la fin contient toutes les références (règles de la FESP).
+# Sans effet sur un mémoire ou une thèse de format traditionnel.
+source("refs_par_article.R")
 ```
 
 \onehalfspacing

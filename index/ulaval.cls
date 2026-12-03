@@ -139,6 +139,11 @@
   }{\endoldtheindex}
 }
 
+% Pas de page blanche avant les pages liminaires ni avant l'introduction
+% (FESP : pages blanches à éviter). book.cls y met un \cleardoublepage.
+\renewcommand\frontmatter{\clearpage\@mainmatterfalse\pagenumbering{roman}}
+\renewcommand\mainmatter{\clearpage\@mainmattertrue\pagenumbering{arabic}}
+
 % Stolen from book.cls and modified
 \let\RToldchapter\chapter
 % \renewcommand{\chapter}{\if@openright\RTcleardoublepage
@@ -194,8 +199,8 @@
 \addtolength{\topmargin}{-\headsep}
 \setlength{\textheight}{\paperheight}
 \addtolength{\textheight}{-50mm} % 25mm top + 25mm bottom
-\addtolength{\textheight}{-\headheight}
-\addtolength{\textheight}{-\headsep}
+% Numéro de page à 10 mm du bord inférieur (FESP) : 25 mm de marge moins 15 mm
+\setlength{\footskip}{15mm}
 
 %\setlength{\oddsidemargin}{.6in}
 %\setlength{\evensidemargin}{0in}
@@ -215,6 +220,8 @@
 \def\grade#1{\gdef \@grade{#1}}
 \def\@grade{\@latex@warning@no@line{No \noexpand\grade given}}
 \def\type#1{\gdef \@type{#1}}
+\def\nomgrade#1{\gdef \@nomgrade{#1}}
+\def\@nomgrade{Maître ès Arts}
 \def\@diplome{\@latex@warning@no@line{No \noexpand\diplome given}}
 \def\diplome#1{\gdef \@diplome{#1}}
 \def\@type{\@latex@warning@no@line{No \noexpand\type given}}
@@ -277,7 +284,7 @@
   \else
     \@restonecolfalse
   \fi
-  \chapter*{Avant-propos}
+  \chapter{Avant-propos}
   \fontsize{12}{14}\selectfont
 }{\clearpage \if@restonecol\twocolumn\fi}%
 % End of CII add
@@ -348,7 +355,7 @@
     \vfil
     \vfil
     \textbf{\@diplome{} en \@departement} \\
-    Maître ès Arts (\@grade) \\
+    \@nomgrade{} (\@grade) \\
     \vfil
     \vfil
     Québec, Canada \\

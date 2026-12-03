@@ -4,7 +4,7 @@
 > Rédigez ici votre abstract (en anglais).
 
 ## Résumé
-> Rédigez ici votre résumé (en français)
+> Rédigez ici votre résumé (en français). La FESP le demande pour chaque article : 150 mots au plus si l'article est rédigé dans une autre langue que le français.
 
 >**Keywords**
 Écrire ici vos mots-clés
@@ -14,5 +14,10 @@
 Rédigez ici votre étude.
 
 ## References
+
+<!-- La ligne suivante reçoit, au rendu PDF, les références citées dans cet article (refs_par_article.R). La bibliographie générale de la fin reste complète. -->
+<div id="refs"></div>
+
+\newpage
 
 ## Appendix
