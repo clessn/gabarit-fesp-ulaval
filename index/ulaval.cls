@@ -394,7 +394,7 @@
   {\fontsize{11}{11}
   \thispagestyle{empty}
   \null\vfil
-  \centerline{\textbf{\@titre}}
+  {\centering\textbf{\@titre}\par}
   \vfil
   \centerline{\textbf{\@auteur}}
   \vfil
@@ -402,7 +402,7 @@
   \vfil
   \centerline{Sous la direction de:}
   \centerline{\@directeur, \@direction{} de recherche}
-  % \centerline{\@codirecteur, \@codirection{} de recherche}  ### Décommentez si vous avez une codirection
+  \if@codirecteur\centerline{\@codirecteur, \@codirection{} de recherche}\fi
   \par\vfil\null}
    \clearpage
   }
